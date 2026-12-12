@@ -161,13 +161,20 @@ NHD rate: 344/587 = 58.6%.**
 | Subramaniam 2018 mFI-5 | 0–5 points | No |
 | Kraiss 2022 sVQI-FS | 0–10 points as implemented | No |
 
-We ascertain every component from clinical documentation on or before the
-index date over a **365-day lookback window** (index date excluded), unless
-the score's own publication defines the item differently: the mFI-5
-congestive-heart-failure item and the pneumonia arm of its "COPD or current
-pneumonia" item use 30 days, and the Iannuzzi tissue-loss item includes the
-index date. The mFI-5 "COPD or current pneumonia" item is positive when
-the record shows either COPD (365 days) or pneumonia (30 days). A patient meeting a
+We ascertain every component from clinical documentation up to and
+including the index date, over a lookback window chosen per item. Chronic
+conditions (diabetes, insulin-treated diabetes, hypertension, COPD,
+coronary artery disease, peripheral artery disease) count if recorded at
+**any time** before or on the index date. Hemoglobin and BMI (anemia,
+underweight) use **90 days**, so they describe the patient at surgery. The
+mFI-5 congestive-heart-failure item and the pneumonia arm of its "COPD or
+current pneumonia" item use **30 days**, as the score's publication
+defines them. Every other item (functional status, ambulation, sVQI-FS
+congestive heart failure, renal impairment, and the Iannuzzi tissue-loss
+item) uses **365 days**. Every window ends on the index date, so diagnoses
+recorded at the index admission count. The mFI-5 "COPD or current
+pneumonia" item is positive when the record shows either COPD (any time)
+or pneumonia (30 days). A patient meeting a
 component's evidence threshold receives the component's full published point value,
 and we treat an absent record as zero evidence, without exception. That rule
 includes the measurement-based components (Iannuzzi anemia; sVQI-FS anemia
@@ -343,10 +350,12 @@ cohorts replace `9100005` and `9100006`, which remain unchanged in
   patient with no measurement as not meeting the component, the
   same as one with a normal value, so ascertainment depends on the record
   containing a measurement, and we report prevalence against the full cohort.
-- **365-day lookback**: we apply a uniform window to every score item
-  rather than each source paper's own look-back convention, except where the
-  paper states one (above); we do not count chronic conditions recorded
-  earlier than a year before surgery.
+- **Per-item lookback windows**: we choose each item's window (any time,
+  365, 90 or 30 days; see above) rather than adopting each source paper's
+  own look-back convention, except where the paper states one. Counting
+  chronic conditions from any prior record can raise their prevalence
+  relative to the derivation cohorts, and a window that includes the index
+  date counts diagnoses first recorded during the surgical admission.
 - **sVQI-FS deviations**: eleventh item omitted, equally weighted form
   evaluated instead of the authors' differentially weighted variant (see
   Section 6).
