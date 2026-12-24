@@ -235,7 +235,8 @@ cohorts <- list(
       "New set = ADL-dependence findings (Dependent for bathing/dressing/feeding/grooming/hygiene/drinking/rising/sitting/standing/walking; Needs help with ...; Requires assistance with ...) + Bed-ridden + Confined to chair + Severe frailty (CFS 7: completely dependent for personal care). Mild / moderate frailty and the deprecated quality-measure concept are deliberately dropped. IADL concepts (housework, shopping, cooking, medications) are NOT included: the mFI-5 item is ADL dependence.",
       "TWO primary criteria because the set spans two OMOP domains: Severe frailty is Condition, the rest are Observation.",
       "Overlap with the ambulatory cohorts 9100027/9100028 is deliberate and clinically meaningful: Dependent for walking, Needs help with walking, Bed-ridden and Confined to chair are both ADL dependence and an ambulatory deficit.",
-      "ADDED 2026-10-15 after the Duke export showed this item at 3.4% (20 of 587): 4022073 Dependence on wheelchair (55 patients at Duke, never in any earlier set) and the three HCPCS 'Self care functional limitation' PT-reporting codes (current / projected goal / discharge status; about 56 patients; DEPRECATED codes, severity modifier not retained in OMOP, so presence means a PT reported a self-care limitation of any severity). Broad on purpose: the study team wants anyone with a functional limitation regardless of etiology, because these patients are likely undercounted."),
+      "ADDED 2026-10-15 after the Duke export showed this item at 3.4% (20 of 587): 4022073 Dependence on wheelchair (55 patients at Duke, never in any earlier set) and the three HCPCS 'Self care functional limitation' PT-reporting codes (current / projected goal / discharge status; about 56 patients; DEPRECATED codes, severity modifier not retained in OMOP, so presence means a PT reported a self-care limitation of any severity). Broad on purpose: the study team wants anyone with a functional limitation regardless of etiology, because these patients are likely undercounted.",
+      "ADDED 2026-12-23 for omop_vocab v5.0 29-AUG-26: 37465478 Dependent for standing up, the direct replacement for 36716241 Dependent for rising to feet, which that release retired. 36716241 is kept so the set works on both older and newer vocabularies."),
     sets = list(
       list(name = "[DVI] Dependent Functional Status - Condition domain", criterion = "ConditionOccurrence",
            items = list(list(45770280L, FALSE, FALSE))),   # [vocab query] SNOMED: Severe frailty
@@ -247,7 +248,8 @@ cohorts <- list(
              list(36717538L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for drinking
              list(45767125L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for personal grooming
              list(36716238L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for personal hygiene activity
-             list(36716241L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for rising to feet
+             list(36716241L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for rising to feet (retired in v5.0 29-AUG-26; kept for older vocabularies)
+             list(37465478L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for standing up (replaces 36716241; added 2026-12-23)
              list(36716239L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for sitting
              list(37206158L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for sitting down
              list(36716240L, FALSE, FALSE),  # [vocab query] SNOMED: Dependent for standing
@@ -330,8 +332,12 @@ names(meta) <- tolower(names(meta))
 # that was never verified would otherwise be written into a cohort silently.
 missing <- setdiff(all_ids, meta$concept_id)
 if (length(missing) > 0) stop("Concept id(s) not in omop_vocab: ", paste(missing, collapse = ", "))
+# Concepts retired by a later vocabulary release but kept on purpose, so a cohort still works on sites with
+# an older vocabulary. Each needs its replacement in the same set. circe matches them by id either way.
+retired_ok <- c(36716241L)  # [vocab query] Dependent for rising to feet -> 37465478 Dependent for standing up
 bad <- meta[is.na(meta$standard_concept) | meta$standard_concept != "S" |
             !is.na(meta$invalid_reason), ]
+bad <- bad[!bad$concept_id %in% retired_ok, ]
 if (nrow(bad) > 0) stop("Non-standard / invalid concept(s): ", paste(bad$concept_id, collapse = ", "))
 
 # Guard: the ids added 2026-10-15 were resolved by name; confirm each id still carries the name
