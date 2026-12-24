@@ -15,6 +15,8 @@
 #   New set, all include_descendants = FALSE ([vocab query] 2026-10-05):
 #     ADL dependence  Dependent for bathing / dressing / feeding / drinking /
 #                     personal grooming / personal hygiene / rising to feet /
+#                     standing up (37465478, added 2026-12-23: replaces
+#                     rising to feet, retired in v5.0 29-AUG-26; both kept) /
 #                     sitting / sitting down / standing / walking; Needs help
 #                     with dressing / feeding / personal grooming / walking /
 #                     washing self / mouthcare; Needs assistance with shaving;
@@ -96,6 +98,7 @@ fs_dep,36717538,FALSE,,,,
 fs_dep,45767125,FALSE,,,,
 fs_dep,36716238,FALSE,,,,
 fs_dep,36716241,FALSE,,,,
+fs_dep,37465478,FALSE,,,,
 fs_dep,36716239,FALSE,,,,
 fs_dep,37206158,FALSE,,,,
 fs_dep,36716240,FALSE,,,,

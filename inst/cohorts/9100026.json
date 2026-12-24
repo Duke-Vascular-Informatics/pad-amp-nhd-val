@@ -1,6 +1,6 @@
 {
   "cdmVersionRange": ">=5.0.0",
-  "_README": ["Dependent functional status - the Subramaniam mFI-5 fs_dep item (1 point): partial or total dependence for activities of daily living.", "REVISED 2026-10-05 (replaces 9100005, which is shared with pad-amp-nhd-prog). The old set (Frailty + Impaired mobility, both with descendants) measured MOBILITY and mild frailty, not ADL dependence, and overlapped the ambulatory item.", "New set = ADL-dependence findings (Dependent for bathing/dressing/feeding/grooming/hygiene/drinking/rising/sitting/standing/walking; Needs help with ...; Requires assistance with ...) + Bed-ridden + Confined to chair + Severe frailty (CFS 7: completely dependent for personal care). Mild / moderate frailty and the deprecated quality-measure concept are deliberately dropped. IADL concepts (housework, shopping, cooking, medications) are NOT included: the mFI-5 item is ADL dependence.", "TWO primary criteria because the set spans two OMOP domains: Severe frailty is Condition, the rest are Observation.", "Overlap with the ambulatory cohorts 9100027/9100028 is deliberate and clinically meaningful: Dependent for walking, Needs help with walking, Bed-ridden and Confined to chair are both ADL dependence and an ambulatory deficit.", "ADDED 2026-10-15 after the Duke export showed this item at 3.4% (20 of 587): 4022073 Dependence on wheelchair (55 patients at Duke, never in any earlier set) and the three HCPCS 'Self care functional limitation' PT-reporting codes (current / projected goal / discharge status; about 56 patients; DEPRECATED codes, severity modifier not retained in OMOP, so presence means a PT reported a self-care limitation of any severity). Broad on purpose: the study team wants anyone with a functional limitation regardless of etiology, because these patients are likely undercounted.", "PrimaryCriteriaLimit / QualifiedLimit / ExpressionLimit are all \"All\" and EndStrategy is StartDate+0, unlike the [DVI] VA-FI cohorts (1797948-1797977) which are \"First\". A first-ever-only cohort cannot answer a lookback-window question."],
+  "_README": ["Dependent functional status - the Subramaniam mFI-5 fs_dep item (1 point): partial or total dependence for activities of daily living.", "REVISED 2026-10-05 (replaces 9100005, which is shared with pad-amp-nhd-prog). The old set (Frailty + Impaired mobility, both with descendants) measured MOBILITY and mild frailty, not ADL dependence, and overlapped the ambulatory item.", "New set = ADL-dependence findings (Dependent for bathing/dressing/feeding/grooming/hygiene/drinking/rising/sitting/standing/walking; Needs help with ...; Requires assistance with ...) + Bed-ridden + Confined to chair + Severe frailty (CFS 7: completely dependent for personal care). Mild / moderate frailty and the deprecated quality-measure concept are deliberately dropped. IADL concepts (housework, shopping, cooking, medications) are NOT included: the mFI-5 item is ADL dependence.", "TWO primary criteria because the set spans two OMOP domains: Severe frailty is Condition, the rest are Observation.", "Overlap with the ambulatory cohorts 9100027/9100028 is deliberate and clinically meaningful: Dependent for walking, Needs help with walking, Bed-ridden and Confined to chair are both ADL dependence and an ambulatory deficit.", "ADDED 2026-10-15 after the Duke export showed this item at 3.4% (20 of 587): 4022073 Dependence on wheelchair (55 patients at Duke, never in any earlier set) and the three HCPCS 'Self care functional limitation' PT-reporting codes (current / projected goal / discharge status; about 56 patients; DEPRECATED codes, severity modifier not retained in OMOP, so presence means a PT reported a self-care limitation of any severity). Broad on purpose: the study team wants anyone with a functional limitation regardless of etiology, because these patients are likely undercounted.", "ADDED 2026-12-23 for omop_vocab v5.0 29-AUG-26: 37465478 Dependent for standing up, the direct replacement for 36716241 Dependent for rising to feet, which that release retired. 36716241 is kept so the set works on both older and newer vocabularies.", "PrimaryCriteriaLimit / QualifiedLimit / ExpressionLimit are all \"All\" and EndStrategy is StartDate+0, unlike the [DVI] VA-FI cohorts (1797948-1797977) which are \"First\". A first-ever-only cohort cannot answer a lookback-window question."],
   "ConceptSets": [
     {
       "id": 0,
@@ -143,6 +143,23 @@
               "INVALID_REASON": "V",
               "INVALID_REASON_CAPTION": "Valid",
               "CONCEPT_CODE": "722181009",
+              "DOMAIN_ID": "Observation",
+              "VOCABULARY_ID": "SNOMED",
+              "CONCEPT_CLASS_ID": "Clinical Finding"
+            },
+            "isExcluded": false,
+            "includeDescendants": false,
+            "includeMapped": false
+          },
+          {
+            "concept": {
+              "CONCEPT_ID": 37465478,
+              "CONCEPT_NAME": "Dependent for standing up",
+              "STANDARD_CONCEPT": "S",
+              "STANDARD_CONCEPT_CAPTION": "Standard",
+              "INVALID_REASON": "V",
+              "INVALID_REASON_CAPTION": "Valid",
+              "CONCEPT_CODE": "1367846003",
               "DOMAIN_ID": "Observation",
               "VOCABULARY_ID": "SNOMED",
               "CONCEPT_CLASS_ID": "Clinical Finding"
